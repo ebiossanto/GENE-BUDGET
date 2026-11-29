@@ -55,10 +55,14 @@ def simulate_trajectory(
 
     # Informação mútua I(E;A)
     try:
-        from src.statistics.information import mutual_information, regret as regret_fn
-        mi = mutual_information(envs, phens)
+        from src.statistics.information import mutual_information_knn as _mi
+        mi = _mi(envs, phens.astype(float))
     except Exception:
-        mi = 0.0
+        try:
+            from src.statistics.information import mutual_information as _mi
+            mi = _mi(envs, phens)
+        except Exception:
+            mi = 0.0
 
     # Regret: custo do fenótipo escolhido vs ótimo (fenótipo de menor custo)
     # Ótimo = fenótipo com menor expressão média
