@@ -7,7 +7,7 @@
 GENE-BUDGET: Modificação Genético-Bioenergética de Problemas Computacionais em Sistemas Vivos sob Insuficiência Energética
 
 ## Autores
-Euzébio Soares dos Santos (ebiossanto)
+Euzébio Soares dos Santos
 
 ## Data de submissão
 2026-11-29 (a confirmar)

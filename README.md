@@ -107,7 +107,7 @@ Este projeto está licenciado sob a **MIT License** — veja o ficheiro `LICENSE
 
 ## Autoria
 
-**Euzébio Soares dos Santos** (ebiossanto) — pesquisador principal.
+**Euzébio Soares dos Santos** — pesquisador principal.
 
 ---
 *Projeto desenvolvido por Euzébio Soares dos Santos, 2026.*

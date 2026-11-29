@@ -1,7 +1,7 @@
 # PREREGISTRATION.md — Pré-registro (Fase I)
 
 > A ser submetido ao Open Science Framework (OSF) antes da análise final.
-> Autor: Euzébio Soares dos Santos (ebiossanto).
+> Autor: Euzébio Soares dos Santos.
 
 ## 1. Hipótese primária
 
