@@ -19,6 +19,41 @@ s.add(Or(irea < 0, irea > 1))
 print("unsat => IREA in [0,1]:", s.check() == unsat)
 ```
 
-## Referência
-- Laboratório clonado em `D:\Laboratorio-Sistemas-Complexos`.
-- Scripts relevantes: `gk_theta_smt_z3.py`, `gk_sat_tau_generator.py`.
+## Padrões reutilizáveis (de `gk_theta_smt_z3.py`)
+
+1. **Fallback de importação:**
+   ```python
+   try:
+       from z3 import *
+       Z3_AVAILABLE = True
+   except ImportError:
+       Z3_AVAILABLE = False
+   ```
+
+2. **Construção de solver com constraints:**
+   ```python
+   s = Solver()
+   s.add(x > 0, x <= 1)
+   ```
+
+3. **Verificação de validade (UNSAT = propriedade válida):**
+   ```python
+   s.add(Not(propriedade))  # negar a propriedade
+   valid = (s.check() == unsat)
+   ```
+
+4. **Variáveis tipadas:**
+   ```python
+   x = Real("x")      # contínuo
+   b = Bool("b")      # booleano
+   n = Int("n")       # inteiro
+   ```
+
+5. **Relatório JSON:** serializar resultados com `json.dump(..., indent=2)`.
+
+## Implementação no GENE-BUDGET
+
+Ver `src/formal_verification/lemmas.py` — 6 lemas verificados (todos VALID):
+- `irea_bounds`, `irea_monotonicity`, `regret_nonneg`, `resilience_positivity`, `threshold_range`, `abv_positivity`.
+
+Rodar: `python scripts/run_formal_verification.py`.
