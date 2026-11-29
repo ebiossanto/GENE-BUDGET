@@ -36,6 +36,7 @@ Este projeto integra e adapta dois repositórios próprios:
 
 - **[redes-adaptativas-fluxo-energetico](https://github.com/ebiossanto/redes-adaptativas-fluxo-energetico)** — OTRA: redes adaptativas por fluxo de energia (lei \(\tau \dot g_e = g_e(\Delta\phi_e^2 - c - k g_e^{\gamma-1})\), Lyapunov, bifurcações, memória fracionária). Reinterpretada como modelo de regulação gênica, fluxo metabólico e conectividade funcional.
 - **[IA-RESEARCH-MUTARIC](https://github.com/ebiossanto/IA-RESEARCH-MUTARIC)** — ricemotions/MUTARIC: estado ótimo \(S^*\), tensão, resíduo, limiar adaptativo \(\tau\), homeostase e retroalimentação. Adaptado: "emoção artificial" → estado fisiológico; carga de hardware → ATP/ADP; relações novas → estados regulatórios/rotas/respostas.
+- **[-Laboratorio-Sistemas-Complexos](https://github.com/ebiossanto/-Laboratorio-Sistemas-Complexos)** — Terminal-Laboratório: entropia, proof complexity (g_T, tau-formulas), PPR, hardness separation via Z3/SMT, ordinal analysis até \(T_\omega\). Pertinente à **formalização e análise de complexidade** das transformações de problema (provas em Lean + verificação SMT com Z3). Ferramentas (z3-solver, pysat) já disponíveis.
 
 ## Estrutura do repositório
 
