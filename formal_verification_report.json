@@ -1,0 +1,32 @@
+[
+  {
+    "lemma": "irea_bounds",
+    "status": "VALID",
+    "property": "0 <= IREA <= 1"
+  },
+  {
+    "lemma": "irea_monotonicity",
+    "status": "VALID",
+    "property": "aB1<=aB2 => IREA(aB1)>=IREA(aB2)"
+  },
+  {
+    "lemma": "regret_nonneg",
+    "status": "VALID",
+    "property": "u_opt>=u_chosen => Regret>=0"
+  },
+  {
+    "lemma": "resilience_positivity",
+    "status": "VALID",
+    "property": "la>0,ld>0 => R*>0"
+  },
+  {
+    "lemma": "threshold_range",
+    "status": "VALID",
+    "property": "B in [0,1], alpha>=0 => theta in [theta0, theta0+alpha]"
+  },
+  {
+    "lemma": "abv_positivity",
+    "status": "VALID",
+    "property": "atp_busca>0,atp_verif>0 => ABV_E>0"
+  }
+]
