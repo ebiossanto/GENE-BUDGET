@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+dist/
+build/
+*.egg-info/
+
+# Dados e resultados regeneráveis
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+results/*
+!results/.gitkeep
+
+# LaTeX / papers
+*.aux
+*.log
+*.out
+*.toc
+*.pdf
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

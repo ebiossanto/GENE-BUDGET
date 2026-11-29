@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "GENE-BUDGET: Modificação Genético-Bioenergética de Problemas Computacionais em Sistemas Vivos sob Insuficiência Energética"
+type: software
+authors:
+  - family-names: "Biossanto"
+    given-names: "Euzebio"
+    orcid: ""
+repository-code: "https://github.com/ebiossanto/GENE-BUDGET"
+license: MIT
+date-released: "2026-11-29"
+abstract: "Pesquisa sobre como sistemas vivos modificam o problema computacional que enfrentam sob insuficiência energética, integrando regulação gênica, metabolismo e redes adaptativas por fluxo de energia."
+keywords:
+  - bioenergetics
+  - gene regulation
+  - adaptive networks
+  - computational problems
+  - P vs NP
+  - metabolism
+  - homeostasis
