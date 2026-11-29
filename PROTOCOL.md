@@ -31,11 +31,11 @@ Estados fenotípicos: A (x alto, y baixo), B (x baixo, y alto).
 ## 3. Condições experimentais
 
 - **Níveis energéticos:** \(B\in\{1.00,0.75,0.50,0.30,0.15\}\).
-- **Trajetórias:** \(n\ge 1000\) por nível (piloto: 10–50).
+- **Genótipos:** symmetric (\(\alpha_{0,x}=\alpha_{0,y}=5\)), asymmetric (\(\alpha_{0,x}=5,\alpha_{0,y}=3\)).
+- **Taxas de mudança ambiental:** slow (0.001), medium (0.01), fast (0.05).
+- **Trajetórias:** \(n\ge 1000\) por condição (piloto: 5–10).
 - **Sementes:** 30 independentes (piloto: 10).
-- **Duração:** \(\ge 100\times\) constante de relaxação (piloto: 500–2000 passos, dt=0.1).
-- **Taxas de mudança ambiental:** 3 (lenta, média, rápida) — a implementar.
-- **Genótipos:** 2 (simétrico, assimétrico) — a implementar.
+- **Duração:** \(\ge 100\times\) constante de relaxação (piloto: 300–2000 passos, dt=0.1).
 - **Ablação:** rede sem adaptação das conexões.
 
 ## 4. Comparadores (7)
