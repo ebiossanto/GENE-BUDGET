@@ -38,6 +38,27 @@ Este projeto integra e adapta três repositórios próprios:
 - **[IA-RESEARCH-MUTARIC](https://github.com/ebiossanto/IA-RESEARCH-MUTARIC)** — ricemotions/MUTARIC: estado ótimo \(S^*\), tensão, resíduo, limiar adaptativo \(\tau\), homeostase e retroalimentação. Adaptado: "emoção artificial" → estado fisiológico; carga de hardware → ATP/ADP; relações novas → estados regulatórios/rotas/respostas.
 - **[-Laboratorio-Sistemas-Complexos](https://github.com/ebiossanto/-Laboratorio-Sistemas-Complexos)** — Terminal-Laboratório: entropia, proof complexity (g_T, tau-formulas), PPR, hardness separation via Z3/SMT, ordinal analysis até \(T_\omega\). Pertinente à **formalização e análise de complexidade** das transformações de problema (provas em Lean + verificação SMT com Z3). Ferramentas (z3-solver, pysat) já disponíveis.
 
+## Engine (implementação de referência)
+
+O diretório [`engine/`](engine/) contém o **GENE-BUDGET Engine**, um pacote Python publicável (`gene-budget`) que implementa o motor de otimização e degradação graciosa guiada por orçamento energético:
+
+- **`core/`**: modelos imutáveis, operador \(M\), métricas (IREA, regret, entropia), monitor de telemetria.
+- **`bio/`**: circuitos (toggle switch, repressilator, feed-forward loop) e simulador RK4 com varredura energética.
+- **`edge/`**: controlador com histerese e poda/compressão.
+- **`formal/`**: verificador de invariantes (grade + Z3 SMT) e certificados JSON com SHA-256.
+
+Instalação e testes:
+
+```bash
+cd engine
+pip install -e ".[dev,all]"
+pytest           # 17 testes
+ruff check src tests
+mypy src/gene_budget
+```
+
+Consulte `engine/DEVELOPMENT.md`, `engine/docs/SCIENTIFIC_SPECIFICATION.md` e `engine/docs/API.md`.
+
 ## Estrutura do repositório
 
 ```

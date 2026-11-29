@@ -1,0 +1,11 @@
+{
+  "schema": "gene-budget-certificate/v1",
+  "result": {
+    "verified": true,
+    "property_name": "grid_monotonicity",
+    "detail": "verified on 1001 grid points",
+    "counterexample": null
+  },
+  "metadata": {},
+  "sha256": "82a2342fac123925d0e64fdf592310445ab8c4e5b5aed9fc02a83e6efe7fcdad"
+}
