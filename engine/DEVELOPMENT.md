@@ -69,10 +69,10 @@ O overhead deve ser medido por `time.perf_counter_ns`, após aquecimento, com no
 
 ## 10. Roadmap
 
-1. v0.1: núcleo, bio estável, edge, certificados e testes.
-2. v0.2: A*, beam search e benchmark H0/H1 pré-registrado.
-3. v0.3: importação/exportação SBML e análise de bifurcação com continuação numérica.
-4. v0.4: hardware real, Raspberry Pi/ESP32 e telemetria energética calibrada.
+1. v0.1: núcleo, bio estável, edge, certificados e testes. ✅ (implementado)
+2. v0.2: A*, beam search e benchmark H0/H1 pré-registrado. ✅ (`search/`)
+3. v0.3: importação/exportação SBML e análise de bifurcação com continuação numérica. ✅ parcial (`bio/sbml.py`, `bio/bifurcation.py`)
+4. v0.4: hardware real, Raspberry Pi/ESP32 e telemetria energética calibrada. ✅ parcial (`core/telemetry.py` via psutil; hardware pendente)
 5. v1.0: API estabilizada, auditoria externa, DOI e dados de replicação.
 
 ## 11. Riscos
