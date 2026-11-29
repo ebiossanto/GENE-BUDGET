@@ -74,7 +74,8 @@ def simulate_trajectory(
     if mean_cost_per_phen:
         u_opt = min(mean_cost_per_phen.values())
         u_chosen = mean_cost_per_phen.get(int(phens[-1]), u_opt)
-        reg = regret_fn(u_opt, u_chosen)
+        from src.statistics.information import regret as _regret
+        reg = _regret(u_opt, u_chosen)
     else:
         reg = 0.0
 

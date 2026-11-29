@@ -48,6 +48,8 @@ def run_fixed(B, n_steps=2000, n_traj=50, seed0=0, genotype="symmetric", env_rat
     r = _agg(trajs)
     r["comparator"] = "fixed"
     r["B"] = B
+    r["genotype"] = genotype
+    r["env_rate"] = env_rate
     return r
 
 
@@ -63,6 +65,8 @@ def run_otra(B, n_steps=2000, n_traj=50, seed0=0, genotype="symmetric", env_rate
     r = _agg(trajs)
     r["comparator"] = "otra"
     r["B"] = B
+    r["genotype"] = genotype
+    r["env_rate"] = env_rate
     return r
 
 
@@ -196,6 +200,8 @@ def run_exhaustive(B, n_steps=2000, n_traj=50, seed0=0, grid=20, genotype="symme
     r["comparator"] = "exhaustive"
     r["B"] = B
     r["optimum"] = best
+    r["genotype"] = genotype
+    r["env_rate"] = env_rate
     return r
 
 
@@ -224,6 +230,8 @@ def run_random(B, n_steps=2000, n_traj=50, seed0=0, genotype="symmetric", env_ra
     r = _agg(trajs)
     r["comparator"] = "random"
     r["B"] = B
+    r["genotype"] = genotype
+    r["env_rate"] = env_rate
     return r
 
 

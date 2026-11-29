@@ -89,4 +89,12 @@ A hipótese H1 será sustentada se (§7.3):
 
 ## Status
 
-Rascunho. A submeter ao OSF antes da coleta final de dados.
+Rascunho preenchido. Pronto para submissão ao OSF.
+
+### Checklist de submissão
+- [ ] Criar projeto no OSF (https://osf.io).
+- [ ] Anexar PREREGISTRATION.md como pré-registro.
+- [ ] Registrar data e hora de submissão.
+- [ ] Obter DOI do pré-registro.
+- [ ] Atualizar CITATION.cff com o DOI.
+- [ ] Congelar parâmetros (seção 5) antes do teste final.
