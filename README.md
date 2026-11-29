@@ -1,6 +1,6 @@
 # GENE-BUDGET — Modificação Genético-Bioenergética de Problemas Computacionais em Sistemas Vivos sob Insuficiência Energética
 
-> **Status:** projeto de pesquisa em fase de fundação (mês 0). Repositório estruturado conforme o plano de pesquisa §10. Nenhum resultado experimental ainda; o código de simulação está em desenvolvimento.
+> **Status:** projeto de pesquisa em fase de fundação (mês 0). Repositório estruturado conforme o plano de pesquisa §10. Código de simulação (toggle switch, 7 comparadores, análise estatística) implementado e testado (25 testes passando).
 
 ## Pergunta central
 
@@ -32,7 +32,7 @@ O sistema vivo não enfrenta necessariamente um problema pronto e fixo. Ele pode
 
 ## Projetos-base (integração)
 
-Este projeto integra e adapta dois repositórios próprios:
+Este projeto integra e adapta três repositórios próprios:
 
 - **[redes-adaptativas-fluxo-energetico](https://github.com/ebiossanto/redes-adaptativas-fluxo-energetico)** — OTRA: redes adaptativas por fluxo de energia (lei \(\tau \dot g_e = g_e(\Delta\phi_e^2 - c - k g_e^{\gamma-1})\), Lyapunov, bifurcações, memória fracionária). Reinterpretada como modelo de regulação gênica, fluxo metabólico e conectividade funcional.
 - **[IA-RESEARCH-MUTARIC](https://github.com/ebiossanto/IA-RESEARCH-MUTARIC)** — ricemotions/MUTARIC: estado ótimo \(S^*\), tensão, resíduo, limiar adaptativo \(\tau\), homeostase e retroalimentação. Adaptado: "emoção artificial" → estado fisiológico; carga de hardware → ATP/ADP; relações novas → estados regulatórios/rotas/respostas.
@@ -47,16 +47,20 @@ GENE-BUDGET/
 ├── LICENSE
 ├── PROTOCOL.md
 ├── PREREGISTRATION.md
+├── PREREGISTRATION_OSF.md
 ├── CLAIMS_LEDGER.md
+├── SETUP.md
 ├── docs/                # definições operacionais, modelo causal, etc.
-├── formal/              # transformação de problema, proposições, provas
-├── src/                 # código (grn, metabolism, otra, mutaric_adapter, statistics)
+├── formal/              # transformação de problema, proposições, provas, SMT
+├── src/                 # código (grn, metabolism, otra, mutaric_adapter, statistics, formal_verification)
 ├── experiments/         # E01..E06
 ├── biological_protocols/
 ├── data/                # raw, processed, metadata
 ├── tests/
 ├── results/
-└── papers/
+├── papers/
+├── scripts/
+└── lean_project/        # provas formais (Lean 4)
 ```
 
 ## Como começar
@@ -70,24 +74,40 @@ cd GENE-BUDGET
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 
-# 3. Dependências (a definir em pyproject.toml)
+# 3. Dependências
 pip install -r requirements.txt
 
 # 4. Rodar testes
 python -m pytest tests/
+
+# 5. Rodar experimento E01
+python experiments/E01_energy_levels/run_toggle.py
+
+# 6. Verificação formal (Z3)
+python scripts/run_formal_verification.py
+
+# 7. Análise estatística
+python scripts/analyze_full.py
 ```
 
 ## Documentos-chave
 
 - `RESEARCH_PLAN.md` — plano completo de pesquisa (24 meses, 4 fases).
-- `PROTOCOL.md` — protocolo experimental (a ser preenchido).
-- `PREREGISTRATION.md` — pré-registro (OSF) — a ser preenchido.
-- `CLAIMS_LEDGER.md` — tabela de evidências (toda afirmação classificada).
+- `PROTOCOL.md` — protocolo experimental (preenchido).
+- `PREREGISTRATION.md` — pré-registro (parâmetros congelados).
+- `PREREGISTRATION_OSF.md` — versão final para submissão ao OSF.
+- `CLAIMS_LEDGER.md` — tabela de evidências.
+- `SETUP.md` — ferramentas e instalação.
 - `docs/` — definições operacionais, modelo causal, fundamentos genéticos, hipóteses, limitações.
+- `formal/smt_verification.md` — padrões SMT reutilizáveis.
 
 ## Licença
 
-A definir (recomendado: MIT ou CC-BY-4.0 para dados; código MIT).
+Este projeto está licenciado sob a **MIT License** — veja o ficheiro `LICENSE` para mais detalhes.
+
+## Autoria
+
+**Euzébio Soares dos Santos** (ebiossanto) — pesquisador principal.
 
 ---
-*Projeto desenvolvido por Euzebio, 2026.*
+*Projeto desenvolvido por Euzébio Soares dos Santos, 2026.*

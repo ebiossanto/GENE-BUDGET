@@ -3,9 +3,10 @@ message: "If you use this software, please cite it as below."
 title: "GENE-BUDGET: Modificação Genético-Bioenergética de Problemas Computacionais em Sistemas Vivos sob Insuficiência Energética"
 type: software
 authors:
-  - family-names: "Biossanto"
-    given-names: "Euzebio"
+  - family-names: "Soares dos Santos"
+    given-names: "Euzébio"
     orcid: ""
+    email: "ebiossanto@users.noreply.github.com"
 repository-code: "https://github.com/ebiossanto/GENE-BUDGET"
 license: MIT
 date-released: "2026-11-29"

@@ -22,7 +22,11 @@ Formalmente: \(\mathcal{M}_{G,B,H,E}(P)=P'\neq P\) quando \(B<B_{\text{alto}}\).
 \[
 IREA = 1 - \frac{|\mathcal{S}_{\text{acessível}}(B)|}{|\mathcal{S}_{\text{acessível}}(B_{\text{alto}})|}.
 \]
-Esperado: \(IREA>0\) e crescente com \(1-B\).
+
+**Operacionalização exata:**
+- \(B_{\text{alto}} = 1.00\).
+- \(|\mathcal{S}_{\text{acessível}}(B)|\) = número de células ocupadas numa grade \(K \times K\) (K=20) sobre \([0, 10]^2\), contando células visitadas por pelo menos uma trajetória.
+- Esperado: \(IREA>0\) e crescente com \(1-B\).
 
 ## Métricas secundárias
 Número de atratores, limiar \(\theta(B)\), custo energético total, regret, informação mútua \(I(E;A)\).
@@ -52,7 +56,18 @@ Ver `PREREGISTRATION.md` seção 5. Congelados antes do teste final.
 - Tamanho de efeito (Cohen's d) + IC 95%.
 
 ## Critérios de sucesso
-7 critérios (§7.3 do plano): ≥2 componentes de \(P\) alterados, superar desaceleração, manipulação genética modifica transformação, efeito fora da distribuição, resistir a controles, dose-resposta, vantagem de viabilidade/economia.
+**Regra lógica:** H1 aceita se e somente se:
+1. Critério primário: \(IREA > 0\) com \(p_{\text{FDR}} < 0.05\) e Cohen's \(d > 0.5\).
+2. Pelo menos 5 dos 7 critérios secundários satisfeitos:
+   a. Baixa energia altera ≥2 componentes de \(P\).
+   b. A alteração supera simples desaceleração temporal.
+   c. A manipulação genética modifica a transformação.
+   d. O efeito se repete fora da distribuição de treinamento.
+   e. O resultado resiste a controles de dano celular geral.
+   f. Houver relação dose-resposta.
+   g. A política modificada produz vantagem de viabilidade ou economia de energia.
+
+Se o critério primário não for satisfeito, H1 é rejeitada.
 
 ## Sementes computacionais
 Base: 42, 123, 456, ... (30 sementes). Gerador: `numpy.random.default_rng(seed)`.
