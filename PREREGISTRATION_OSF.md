@@ -7,7 +7,7 @@
 GENE-BUDGET: Modificação Genético-Bioenergética de Problemas Computacionais em Sistemas Vivos sob Insuficiência Energética
 
 ## Autores
-Euzebio (ebiossanto)
+Euzébio Soares dos Santos (ebiossanto)
 
 ## Data de submissão
 2026-11-29 (a confirmar)
@@ -24,8 +24,8 @@ IREA = 1 - \frac{|\mathcal{S}_{\text{acessível}}(B)|}{|\mathcal{S}_{\text{acess
 \]
 
 **Operacionalização exata:**
-- \(B_{\text{alto}} = 1.00\).
-- \(|\mathcal{S}_{\text{acessível}}(B)|\) = número de células ocupadas numa grade \(K \times K\) (K=20) sobre \([0, 10]^2\), contando células visitadas por pelo menos uma trajetória.
+- \(B_{\text{alto}} = 1.00\) (regime abundante).
+- \(|\mathcal{S}_{\text{acessível}}(B)|\) = número de células ocupadas numa grade \(K \times K\) (K=20) sobre o espaço de fases \([0, 10]^2\), contando células visitadas por pelo menos uma trajetória.
 - Esperado: \(IREA>0\) e crescente com \(1-B\).
 
 ## Métricas secundárias
@@ -34,19 +34,58 @@ Número de atratores, limiar \(\theta(B)\), custo energético total, regret, inf
 ## Design experimental
 - **Sistema:** toggle switch de 2 genes (Gardner et al. 2000), acoplado a \(B\).
 - **Níveis de energia:** \(B\in\{1.00,0.75,0.50,0.30,0.15\}\).
-- **Genótipos:** symmetric, asymmetric.
-- **Ambientes:** slow, medium, fast.
+- **Genótipos:** symmetric (\(\alpha_{0,x}=\alpha_{0,y}=5.0\)), asymmetric (\(\alpha_{0,x}=5.0,\alpha_{0,y}=3.0\)).
+- **Ambientes:** slow (taxa 0.001), medium (0.01), fast (0.05).
 - **Comparadores:** 7 (fixed, otra, no_memory, mutaric_threshold, exhaustive, random, optimal).
 - **Trajetórias:** \(n\ge 1000\) por condição.
-- **Sementes:** 30 independentes.
+- **Sementes:** 30 independentes (lista abaixo).
 
 ## Exclusões
-- Trajetórias com NaN/Inf.
-- Trajetórias com divergência numérica.
+- Trajetórias com valores NaN ou Inf.
+- Trajetórias onde \(|x_i(t)| > 10^6\) ou \(|y_i(t)| > 10^6\) (divergência numérica).
+- Trajetórias onde o integrador (Euler-Maruyama, dt=0.1) falha (exceção).
 - Sementes com erro de integração.
 
-## Parâmetros congelados
-Ver `PREREGISTRATION.md` seção 5. Congelados antes do teste final.
+## Parâmetros congelados (valores literais)
+
+| Parâmetro | Valor |
+|---|---|
+| \(\alpha_{0,x}\) (symmetric) | 5.0 |
+| \(\alpha_{0,y}\) (symmetric) | 5.0 |
+| \(\alpha_{0,x}\) (asymmetric) | 5.0 |
+| \(\alpha_{0,y}\) (asymmetric) | 3.0 |
+| \(\beta\) (Hill) | 2.0 |
+| \(\gamma\) | 1.0 |
+| \(\sigma_0\) | 0.3 |
+| \(\varepsilon\) (piso de ruído) | 0.05 |
+| \(\theta_0\) | 2.5 |
+| \(\alpha\) (MUTARIC) | 2.0 |
+| dt | 0.1 |
+| n_steps (piloto) | 300–500 |
+| n_steps (final) | 2000 |
+| grid (exaustiva) | 20–40 |
+| K (grade IREA) | 20 |
+| \(x_{\max}\) | 10.0 |
+| env_rate (slow) | 0.001 |
+| env_rate (medium) | 0.01 |
+| env_rate (fast) | 0.05 |
+
+Congelados antes do teste final. Qualquer alteração exige novo pré-registro.
+
+## Sementes computacionais (30, lista completa)
+
+Gerador: `numpy.random.default_rng(seed)`.
+
+```
+42, 123, 456, 789, 1011, 1337, 2024, 2718, 3141, 4242,
+5000, 5555, 6000, 6500, 7000, 7500, 8000, 8500, 9000, 9500,
+10000, 10500, 11000, 11500, 12000, 12500, 13000, 13500, 14000, 14500
+```
+
+Sementes de validação (6): 12000, 12500, 13000, 13500, 14000, 14500.
+Sementes de exploração (24): as restantes.
+
+Arquivo: `data/metadata/seeds.json`.
 
 ## Análise estatística
 - Modelo misto com lote como efeito aleatório.
@@ -69,11 +108,10 @@ Ver `PREREGISTRATION.md` seção 5. Congelados antes do teste final.
 
 Se o critério primário não for satisfeito, H1 é rejeitada.
 
-## Sementes computacionais
-Base: 42, 123, 456, ... (30 sementes). Gerador: `numpy.random.default_rng(seed)`.
-
 ## Reprodutibilidade
 - Código: https://github.com/ebiossanto/GENE-BUDGET
 - Dependências: `requirements.txt`, `pyproject.toml`.
 - CI: GitHub Actions.
 - Dados: `data/raw/` (sob demanda), `results/`.
+- Provas formais: `lean_project/` (Lean 4).
+- Verificação SMT: `src/formal_verification/` (Z3).
