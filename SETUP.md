@@ -15,8 +15,7 @@
 
 | Ferramenta | Status | Instalação |
 |------------|--------|------------|
-| MiKTeX (pdflatex) | 🔄 instalando via choco | `choco install miktex -y` (como admin) |
-| TinyTeX (alternativa) | — | https://yihui.org/tinytex/ |
+| MiKTeX/TinyTeX (pdflatex) | ✅ (TinyTeX 2026.11) | `C:\TinyTeX\TinyTeX\bin\windows` (no PATH do usuário) |
 
 ## Para biologia (fases II–IV)
 
